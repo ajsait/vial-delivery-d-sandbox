@@ -40,6 +40,10 @@ class BundleDiscountTest(unittest.TestCase):
                 {"items": 5100, "shipping": 0, "discount": 300, "total": 4800},
             )
 
+    def test_bundle_discount_applies_to_one_shot_iterable_cart(self):
+        cart = iter([("mug", 1), ("tee", 1)])
+        self.assertEqual(checkout(cart)["total"], 3895)
+
     def test_cart_without_bundle_is_unchanged(self):
         self.assertEqual(
             checkout([("mug", 1)]),
