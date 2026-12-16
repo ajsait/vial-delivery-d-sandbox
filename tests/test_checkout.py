@@ -18,3 +18,9 @@ if __name__ == "__main__":
 class ThresholdTest(unittest.TestCase):
     def test_free_shipping_at_exactly_5000(self):
         self.assertEqual(checkout([("tee", 2)])["shipping"], 0)
+
+    def test_just_below_threshold_pays_shipping(self):
+        # Two mugs and a tee: 4900 cents, below the 5000 threshold.
+        result = checkout([("mug", 2), ("tee", 1)])
+        self.assertEqual(result["items"], 4900)
+        self.assertEqual(result["shipping"], 495)
