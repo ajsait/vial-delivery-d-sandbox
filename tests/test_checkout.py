@@ -10,6 +10,12 @@ class CheckoutTest(unittest.TestCase):
     def test_large_cart_ships_free(self):
         self.assertEqual(checkout([("tee", 3)])["shipping"], 0)
 
+    def test_member_discount_excludes_shipping(self):
+        order = checkout([("mug", 1)], member=True)
+        self.assertEqual(order["total"], 1575)
+        self.assertEqual(order["shipping"], 495)
+        self.assertEqual(order["discount"], 120)
+
 
 if __name__ == "__main__":
     unittest.main()
