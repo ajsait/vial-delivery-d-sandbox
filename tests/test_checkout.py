@@ -37,8 +37,10 @@ class MemberTest(unittest.TestCase):
         self.assertEqual(r["shipping"], 495)
 
     def test_discount_rounds_down_to_the_cent(self):
-        with mock.patch.dict(checkout_module.PRICES, {"odd": 2001}):
+        with mock.patch.dict(checkout_module.PRICES, {"odd": 2001, "odder": 2004}):
             self.assertEqual(checkout([("odd", 1)], member=True)["discount"], 300)
+            # 300.6 must round down to 300, not to the nearest cent (301).
+            self.assertEqual(checkout([("odder", 1)], member=True)["discount"], 300)
 
 
 if __name__ == "__main__":
