@@ -16,8 +16,8 @@ class CheckoutTest(unittest.TestCase):
         self.assertEqual(result["shipping"], 0)
 
     def test_cart_just_below_threshold_pays_shipping(self):
-        result = checkout([("tee", 1), ("mug", 1), ("poster", 1)])
-        self.assertEqual(result["items"], 4700)
+        result = checkout([("tee", 1), ("mug", 2)])
+        self.assertEqual(result["items"], 4900)
         self.assertEqual(result["shipping"], 495)
 
 
