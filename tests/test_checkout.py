@@ -19,6 +19,9 @@ class BundleDiscountTest(unittest.TestCase):
             {"items": 3700, "shipping": 495, "discount": 300, "total": 3895},
         )
 
+    def test_accepts_one_shot_iterator(self):
+        self.assertEqual(checkout(iter([("mug", 1), ("tee", 1)]))["total"], 3895)
+
     def test_discount_applies_once_per_cart(self):
         result = checkout([("mug", 3), ("tee", 2), ("mug", 1)])
         self.assertEqual(result["discount"], 300)
@@ -42,6 +45,7 @@ class BundleDiscountTest(unittest.TestCase):
             "mug only": ([("mug", 2)], 2400, 495),
             "tee only": ([("tee", 3)], 7500, 0),
             "tee with zero mugs": ([("tee", 1), ("mug", 0)], 2500, 495),
+            "mug with zero tees": ([("mug", 1), ("tee", 0)], 1200, 495),
             "posters": ([("poster", 2)], 2000, 495),
             "empty": ([], 0, 495),
         }
