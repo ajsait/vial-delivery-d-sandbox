@@ -60,6 +60,20 @@ class BundleDiscountTest(unittest.TestCase):
             {"items": 4900, "shipping": 495, "discount": 300, "total": 5095},
         )
 
+    def test_bundle_at_exactly_free_shipping_threshold_pays_shipping(self):
+        prices = dict(checkout_module.PRICES, poster=1300)
+        with mock.patch.dict(checkout_module.PRICES, prices):
+            result = checkout([("mug", 1), ("tee", 1), ("poster", 1)])
+        self.assertEqual(
+            result, {"items": 5000, "shipping": 495, "discount": 300, "total": 5195}
+        )
+
+    def test_cart_may_be_a_one_shot_iterator(self):
+        self.assertEqual(
+            checkout(iter([("mug", 1), ("tee", 1)])),
+            {"items": 3700, "shipping": 495, "discount": 300, "total": 3895},
+        )
+
 
 if __name__ == "__main__":
     unittest.main()
