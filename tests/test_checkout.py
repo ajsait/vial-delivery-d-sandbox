@@ -74,6 +74,18 @@ class BundleDiscountTest(unittest.TestCase):
             {"items": 3700, "shipping": 495, "discount": 300, "total": 3895},
         )
 
+    def test_each_line_is_priced_as_it_arrives(self):
+        def reused_line():
+            line = ["mug", 1]
+            yield line
+            line[0] = "poster"
+            yield line
+
+        self.assertEqual(
+            checkout(reused_line()),
+            {"items": 2200, "shipping": 495, "discount": 0, "total": 2695},
+        )
+
 
 if __name__ == "__main__":
     unittest.main()
