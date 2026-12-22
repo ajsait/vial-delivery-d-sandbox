@@ -42,6 +42,12 @@ class BundleDiscountTest(unittest.TestCase):
                      "total": items + shipping},
                 )
 
+    def test_one_shot_iterator_cart_gets_discount(self):
+        self.assertEqual(
+            checkout(iter([("mug", 1), ("tee", 1)])),
+            {"items": 3700, "shipping": 495, "discount": 300, "total": 3895},
+        )
+
     def test_shipping_decided_on_pre_discount_items(self):
         # No real cart has items in (5000, 5300], so raise the tee price.
         with mock.patch.dict(checkout_module.PRICES, {"tee": 3900}):
