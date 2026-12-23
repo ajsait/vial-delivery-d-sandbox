@@ -28,6 +28,12 @@ class BundleDiscountTest(unittest.TestCase):
     def test_discount_applies_across_split_lines(self):
         self.assertEqual(checkout([("tee", 1), ("poster", 1), ("mug", 1)])["discount"], 300)
 
+    def test_cart_may_be_a_one_shot_iterator(self):
+        self.assertEqual(
+            checkout(iter([("mug", 1), ("tee", 1)])),
+            {"items": 3700, "shipping": 495, "discount": 300, "total": 3895},
+        )
+
     def test_shipping_decided_on_items_before_discount(self):
         with mock.patch.object(checkout_module, "FREE_SHIPPING_FROM", 3500):
             result = checkout([("mug", 1), ("tee", 1)])
