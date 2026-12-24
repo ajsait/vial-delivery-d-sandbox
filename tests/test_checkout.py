@@ -31,10 +31,10 @@ class MemberTest(unittest.TestCase):
         self.assertEqual(r["total"], 1999 + 495 - 199)
         self.assertIs(type(r["total"]), int)
 
-    def test_non_member_gets_no_discount(self):
-        r = checkout([("mug", 1)])
-        self.assertEqual(r["discount"], 0)
-        self.assertEqual(r["total"], 1695)
+    def test_non_member_result_is_unchanged(self):
+        expected = {"items": 1200, "shipping": 495, "total": 1695}
+        self.assertEqual(checkout([("mug", 1)]), expected)
+        self.assertEqual(checkout([("mug", 1)], member=False), expected)
 
 
 if __name__ == "__main__":
