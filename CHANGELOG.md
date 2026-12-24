@@ -3,3 +3,4 @@
 - Initial checkout pricing.
 - Bulk discount: 10% off a line of three or more of the same item.
 - Fix: the bulk discount now applies from exactly three of the same item, not four.
+- Fix: the bulk discount is no longer lost when the cart is passed as an iterator.
