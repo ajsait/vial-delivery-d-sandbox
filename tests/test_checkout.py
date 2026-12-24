@@ -31,3 +31,12 @@ class BulkTest(unittest.TestCase):
         result = checkout(iter([("mug", 3)]))
         self.assertEqual(result["bulk_discount"], 360)
         self.assertEqual(result["total"], 3735)
+
+    def test_each_line_is_priced_as_it_is_yielded(self):
+        def reused_row():
+            row = ["mug", 3]
+            yield row
+            row[:] = ["tee", 3]
+            yield row
+
+        self.assertEqual(checkout(reused_row())["total"], 9990)
