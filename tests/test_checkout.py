@@ -8,6 +8,9 @@ class CheckoutTest(unittest.TestCase):
     def test_small_cart_pays_shipping(self):
         self.assertEqual(checkout([("mug", 1)])["total"], 1695)
 
+    def test_cart_at_threshold_pays_shipping(self):
+        self.assertEqual(checkout([("tee", 2)])["shipping"], 495)
+
     def test_large_cart_ships_free(self):
         self.assertEqual(checkout([("tee", 3)])["shipping"], 0)
 
@@ -16,6 +19,12 @@ class BundleDiscountTest(unittest.TestCase):
     def test_mug_and_tee_get_discount(self):
         self.assertEqual(
             checkout([("mug", 1), ("tee", 1)]),
+            {"items": 3700, "shipping": 495, "discount": 300, "total": 3895},
+        )
+
+    def test_cart_may_be_a_one_shot_iterable(self):
+        self.assertEqual(
+            checkout(iter([("mug", 1), ("tee", 1)])),
             {"items": 3700, "shipping": 495, "discount": 300, "total": 3895},
         )
 
