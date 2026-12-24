@@ -1,6 +1,7 @@
 import unittest
+from unittest import mock
 
-from shop.checkout import checkout
+from shop.checkout import PRICES, checkout
 
 
 class CheckoutTest(unittest.TestCase):
@@ -9,6 +10,15 @@ class CheckoutTest(unittest.TestCase):
 
     def test_large_cart_ships_free(self):
         self.assertEqual(checkout([("tee", 3)])["shipping"], 0)
+
+    def test_cart_of_exactly_5000_ships_free(self):
+        r = checkout([("tee", 2)])
+        self.assertEqual((r["items"], r["shipping"], r["total"]), (5000, 0, 5000))
+
+    def test_cart_just_below_5000_pays_shipping(self):
+        # Prices are multiples of 100, so patch in an item that reaches 4999.
+        with mock.patch.dict(PRICES, {"sticker": 4999}):
+            self.assertEqual(checkout([("sticker", 1)])["shipping"], 495)
 
 
 if __name__ == "__main__":
