@@ -32,6 +32,14 @@ class SaveOrderTest(unittest.TestCase):
         lines = self.read().splitlines()
         self.assertEqual([json.loads(line) for line in lines], [first, second])
 
+    def test_unterminated_last_line_is_kept_apart(self):
+        first, second = checkout([("mug", 1)]), checkout([("tee", 3)])
+        with open(self.path, "w", encoding="utf-8") as f:
+            f.write(json.dumps(first))
+        save_order(second, self.path)
+        lines = self.read().splitlines()
+        self.assertEqual([json.loads(line) for line in lines], [first, second])
+
 
 if __name__ == "__main__":
     unittest.main()
