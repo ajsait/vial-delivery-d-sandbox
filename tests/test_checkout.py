@@ -1,4 +1,6 @@
 import unittest
+from decimal import Decimal
+from fractions import Fraction
 
 from shop.checkout import checkout
 
@@ -11,10 +13,6 @@ class CheckoutTest(unittest.TestCase):
         self.assertEqual(checkout([("tee", 3)])["shipping"], 0)
 
 
-if __name__ == "__main__":
-    unittest.main()
-
-
 class MemberTest(unittest.TestCase):
     def test_member_discount_excludes_shipping(self):
         r = checkout([("mug", 1)], member=True)
@@ -25,3 +23,13 @@ class MemberTest(unittest.TestCase):
         r = checkout([("mug", 1)], member=True)
         for name, amount in r.items():
             self.assertIs(type(amount), int, name)
+
+    def test_non_integer_quantities_are_rejected(self):
+        for qty in (0.125, 1.0, Decimal(1), Fraction(1, 2)):
+            for member in (False, True):
+                with self.subTest(qty=qty, member=member), self.assertRaises(TypeError):
+                    checkout([("tee", qty)], member=member)
+
+
+if __name__ == "__main__":
+    unittest.main()
