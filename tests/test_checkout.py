@@ -59,6 +59,18 @@ class CheckoutTest(unittest.TestCase):
     def test_accepts_an_iterator(self):
         self.assertEqual(checkout(iter([("mug", 1), ("tee", 1)]))["total"], 3895)
 
+    def test_reads_each_line_as_it_is_yielded(self):
+        def lines():
+            row = ["mug", 1]
+            yield row
+            row[0] = "tee"
+            yield row
+
+        self.assertEqual(
+            checkout(lines()),
+            {"items": 3700, "shipping": 495, "discount": 300, "total": 3895},
+        )
+
 
 if __name__ == "__main__":
     unittest.main()
