@@ -29,3 +29,12 @@ class BulkTest(unittest.TestCase):
 
     def test_bulk_discount_applies_to_a_one_shot_iterator(self):
         self.assertEqual(checkout(iter([("mug", 3)]))["bulk_discount"], 360)
+
+    def test_rows_are_priced_as_they_are_yielded(self):
+        def rows():
+            row = ["mug", 1]
+            yield row
+            row[:] = ["tee", 3]
+            yield row
+
+        self.assertEqual(checkout(rows())["total"], 7950)
